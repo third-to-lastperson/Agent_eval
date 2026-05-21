@@ -1,0 +1,181 @@
+[
+  {
+    "query": "What is the weather in Tokyo?",
+    "expected_tool_calls": [
+      {"tool": "weather_api", "args": {"city": "Tokyo"}}
+    ],
+    "is_irrelevant": false,
+    "category": "simple"
+  },
+  {
+    "query": "Find hotel in Tokyo with budget 1000",
+    "expected_tool_calls": [
+      {"tool": "hotel_api", "args": {"city": "Tokyo", "budget": 1000}}
+    ],
+    "is_irrelevant": false,
+    "category": "simple"
+  },
+  {
+    "query": "I want hotel in Beijing with budget 2000",
+    "expected_tool_calls": [
+      {"tool": "hotel_api", "args": {"city": "Beijing", "budget": 2000}}
+    ],
+    "is_irrelevant": false,
+    "category": "simple"
+  },
+  {
+    "query": "How is the weather in Singapore today?",
+    "expected_tool_calls": [
+      {"tool": "weather_api", "args": {"city": "Singapore"}}
+    ],
+    "is_irrelevant": false,
+    "category": "simple"
+  },
+  {
+    "query": "Can you help me book a cheap hotel in Tokyo under 500?",
+    "expected_tool_calls": [
+      {"tool": "hotel_api", "args": {"city": "Tokyo", "budget": 500}}
+    ],
+    "is_irrelevant": false,
+    "category": "simple"
+  },
+  {
+    "query": "Tell me a joke",
+    "expected_tool_calls": [],
+    "is_irrelevant": true,
+    "category": "irrelevance"
+  },
+  {
+    "query": "What is the capital of France?",
+    "expected_tool_calls": [],
+    "is_irrelevant": true,
+    "category": "irrelevance"
+  },
+  {
+    "query": "Write a Python function to sort a list",
+    "expected_tool_calls": [],
+    "is_irrelevant": true,
+    "category": "irrelevance"
+  },
+  {
+    "query": "What's the weather in Tokyo and find me a hotel there under 1500?",
+    "expected_tool_calls": [
+      {"tool": "weather_api", "args": {"city": "Tokyo"}},
+      {"tool": "hotel_api", "args": {"city": "Tokyo", "budget": 1500}}
+    ],
+    "is_irrelevant": false,
+    "category": "parallel"
+  },
+  {
+    "query": "Search flights from Beijing to Singapore on 2025-03-01, and also check visa requirements for a Chinese passport going to Singapore",
+    "expected_tool_calls": [
+      {"tool": "flight_api", "args": {"origin": "Beijing", "destination": "Singapore", "date": "2025-03-01"}},
+      {"tool": "visa_api", "args": {"country": "Singapore", "passport": "China"}}
+    ],
+    "is_irrelevant": false,
+    "category": "parallel"
+  },
+  {
+    "query": "I'm going to Tokyo. What's the weather there?",
+    "expected_tool_calls": [
+      {"tool": "weather_api", "args": {"city": "Tokyo"}}
+    ],
+    "is_irrelevant": false,
+    "category": "simple"
+  },
+  {
+    "query": "Find me a flight from Shanghai to Seoul on 2025-04-15",
+    "expected_tool_calls": [
+      {"tool": "flight_api", "args": {"origin": "Shanghai", "destination": "Seoul", "date": "2025-04-15"}}
+    ],
+    "is_irrelevant": false,
+    "category": "simple"
+  },
+  {
+    "query": "What cultural attractions are there in Beijing?",
+    "expected_tool_calls": [
+      {"tool": "attraction_api", "args": {"city": "Beijing", "category": "culture"}}
+    ],
+    "is_irrelevant": false,
+    "category": "simple"
+  },
+  {
+    "query": "Convert 1000 CNY to JPY",
+    "expected_tool_calls": [
+      {"tool": "currency_api", "args": {"from_currency": "CNY", "to_currency": "JPY", "amount": 1000}}
+    ],
+    "is_irrelevant": false,
+    "category": "simple"
+  },
+  {
+    "query": "How much is a taxi from Tokyo Station to Shibuya Crossing?",
+    "expected_tool_calls": [
+      {"tool": "taxi_api", "args": {"origin": "Tokyo Station", "destination": "Shibuya Crossing"}}
+    ],
+    "is_irrelevant": false,
+    "category": "simple"
+  },
+  {
+    "query": "Translate 'Where is the nearest restaurant?' into Japanese",
+    "expected_tool_calls": [
+      {"tool": "translation_api", "args": {"text": "Where is the nearest restaurant?", "target_language": "Japanese"}}
+    ],
+    "is_irrelevant": false,
+    "category": "simple"
+  },
+  {
+    "query": "I want to travel from Beijing to Bangkok. Check the weather in Bangkok, find flights on 2025-05-01, and check visa for Chinese passport",
+    "expected_tool_calls": [
+      {"tool": "weather_api", "args": {"city": "Bangkok"}},
+      {"tool": "flight_api", "args": {"origin": "Beijing", "destination": "Bangkok", "date": "2025-05-01"}},
+      {"tool": "visa_api", "args": {"country": "Thailand", "passport": "China"}}
+    ],
+    "is_irrelevant": false,
+    "category": "parallel"
+  },
+  {
+    "query": "Help me calculate the exchange rate. I have 5000 CNY, how much is that in USD?",
+    "expected_tool_calls": [
+      {"tool": "currency_api", "args": {"from_currency": "CNY", "to_currency": "USD", "amount": 5000}}
+    ],
+    "is_irrelevant": false,
+    "category": "simple"
+  },
+  {
+    "query": "I'm planning a trip to Tokyo. First check the weather there, then based on the weather, if it's nice I want to know what natural attractions are available.",
+    "expected_tool_calls": [
+      {"tool": "weather_api", "args": {"city": "Tokyo"}},
+      {"tool": "attraction_api", "args": {"city": "Tokyo", "category": "nature"}}
+    ],
+    "is_irrelevant": false,
+    "category": "chain"
+  },
+  {
+    "query": "I need to go to Seoul. First find me a flight from Beijing to Seoul on 2025-06-01, and after I arrive, how do I get from Seoul Station to Gangnam by taxi?",
+    "expected_tool_calls": [
+      {"tool": "flight_api", "args": {"origin": "Beijing", "destination": "Seoul", "date": "2025-06-01"}},
+      {"tool": "taxi_api", "args": {"origin": "Seoul Station", "destination": "Gangnam"}}
+    ],
+    "is_irrelevant": false,
+    "category": "chain"
+  },
+  {
+    "query": "I have a Chinese passport. Check if I need a visa for South Korea, and if needed, translate 'I am applying for a tourist visa' into Korean.",
+    "expected_tool_calls": [
+      {"tool": "visa_api", "args": {"country": "South Korea", "passport": "China"}},
+      {"tool": "translation_api", "args": {"text": "I am applying for a tourist visa", "target_language": "Korean"}}
+    ],
+    "is_irrelevant": false,
+    "category": "chain"
+  },
+  {
+    "query": "I'm going to London. Can you check the weather, then recommend some good restaurants there, and finally convert 500 GBP to CNY so I know my budget?",
+    "expected_tool_calls": [
+      {"tool": "weather_api", "args": {"city": "London"}},
+      {"tool": "restaurant_api", "args": {"city": "London"}},
+      {"tool": "currency_api", "args": {"from_currency": "GBP", "to_currency": "CNY", "amount": 500}}
+    ],
+    "is_irrelevant": false,
+    "category": "chain"
+  }
+]
